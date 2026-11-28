@@ -91,7 +91,7 @@ Invoices page
 Company Settings
   -> GET /api/v1/settings/company
   -> Show current logo or empty state
-  -> Select JPG/PNG file (max 2 MB)
+  -> Select JPG/PNG/SVG file (max 2 MB)
   -> Client-side file feedback
   -> POST /api/v1/settings/company/logo using FormData
   -> Server validates and stores file
@@ -102,7 +102,7 @@ Company Settings
        -> Success: show default/no-logo state
 ```
 
-SVG uploads must be rejected by the backend; only JPG and PNG are accepted. Client-side extension checks are not a security control.
+SVG must be validated and sanitized by the backend using native PHP `DOMDocument` (rejecting scripts, event handlers, dangerous elements and unsafe URL references). Client-side extension checks are not a security control.
 
 ## 6. Contact image flow
 

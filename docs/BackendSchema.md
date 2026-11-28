@@ -101,7 +101,7 @@ Use reversible Laravel migrations. Avoid editing an already-applied migration to
 ## 9. Cache keys and dependencies
 
 Suggested keys:
-- `contacts:list:v1`
+- `contacts:list:v1:generation` & `contacts:list:v1:{generation}:query:{hash}` (unified lock-protected ULID generation-scoped keys for both default and parameterized `search`, `page`, and `per_page` contact listing queries)
 - `invoices:list:v1`
 - `dashboard:summary:v1`
 - `company:settings:v1`

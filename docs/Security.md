@@ -49,12 +49,12 @@ Use Laravel validation/Form Requests and return HTTP 422 with field-level errors
 
 ## 5. File-upload security
 
-- Enforce JPG and PNG allow-list and 2 MB maximum.
+- Enforce JPG, PNG and SVG allow-list and 2 MB maximum as required by the scenario.
 - Validate actual file content/MIME server-side; extension checks alone are insufficient.
 - Generate random server-side filenames and store in controlled directories.
 - Do not trust original filenames or client-provided content types.
 - Do not allow uploaded files to execute as server-side code.
-- Reject SVG uploads entirely to prevent embedded script, event-handler and external-reference risks; accept only validated JPG and PNG images.
+- For SVG, use native PHP `DOMDocument` with external entity/network access disabled to reject or strip scripts, `on*` event handlers, `<foreignObject>`/unsafe embedded elements and external or `javascript:`/`data:` URL references before storage.
 - Use safe image response headers and `nosniff`.
 - Clean up replaced/deleted files without allowing user-controlled paths.
 
@@ -94,6 +94,6 @@ Use Laravel validation/Form Requests and return HTTP 422 with field-level errors
 5. Invoice creation with nonexistent `contact_id` is rejected.
 6. A contact with invoices cannot be deleted in a way that leaves orphan invoices.
 7. Disallowed file type and file larger than 2 MB are rejected.
-8. SVG uploads are rejected.
+8. Clean SVG is accepted while SVG containing scripts, event handlers, dangerous elements or unsafe references is rejected.
 9. User-provided strings render as text and cannot inject markup/script.
 10. API responses do not expose exception details or secrets.

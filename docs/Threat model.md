@@ -26,7 +26,7 @@
 |---|---|---|
 | SQL injection | Unauthorized data access or modification | Laravel Eloquent/query binding; no SQL string concatenation; validation |
 | Stored/reflected XSS | Script execution in the browser; data exposure or actions | Render user content as text; escape output; avoid unsafe `innerHTML`; restrictive CSP |
-| Malicious file upload | Stored script/content, server compromise or unsafe preview | 2 MB limit, JPG/PNG allow-list, content validation, generated names, SVG rejection |
+| Malicious file upload | Stored script/content, server compromise or unsafe preview | 2 MB limit, JPG/PNG/SVG allow-list, content validation, generated names, native DOMDocument SVG validation/sanitization |
 | Path traversal | Overwrite/read files outside upload directory | Server-generated paths; never concatenate user path input; controlled storage disk |
 | Invalid foreign key | Orphan or inconsistent invoice data | Validate contact existence and enforce database foreign key |
 | Destructive contact deletion | Loss of invoice relationship/history | Restrict deletion when invoices exist; clear conflict response |
@@ -44,7 +44,7 @@
 - Submit HTML/script payloads in names and descriptions; confirm no script executes.
 - Upload a renamed executable or non-image file; confirm rejection.
 - Upload an image larger than 2 MB; confirm rejection.
-- Upload an SVG file (including SVG containing script/event handlers/external references); confirm upload is rejected.
+- Upload SVG containing script/event handlers/external references; confirm rejection while clean SVG is accepted.
 - Attempt to create an invoice with a nonexistent contact ID; confirm 422.
 - Attempt to delete a contact linked to invoices; confirm deletion is blocked.
 - Attempt to update IDs, timestamps or internal file paths through mass assignment; confirm ignored/rejected.

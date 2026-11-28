@@ -99,11 +99,11 @@ Base path: `/api/v1`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/contacts` | List contacts |
+| GET | `/contacts` | List contacts (supports optional `search`, `page`, `per_page` up to 100) |
 | POST | `/contacts` | Create contact |
 | GET | `/contacts/{id}` | Show contact |
-| PUT/PATCH | `/contacts/{id}` | Update contact |
-| DELETE | `/contacts/{id}` | Delete contact |
+| PUT/PATCH | `/contacts/{id}` | Update contact (`PUT` full update, `PATCH` partial update) |
+| DELETE | `/contacts/{id}` | Delete contact (returns `409 Conflict` if linked invoices exist) |
 | GET | `/invoices` | List invoices with contact |
 | POST | `/invoices` | Create invoice |
 | GET | `/invoices/{id}` | Show invoice with contact |
@@ -121,9 +121,9 @@ The exact route implementation may vary, but every required operation must be do
 
 ## 7. Caching
 
-- Cache at least one list or dashboard summary for 60 seconds using Laravel Cache.
-- Use stable, versioned cache keys, e.g. `contacts:list:v1` and `dashboard:summary:v1`.
-- Invalidate affected keys after successful create/update/delete and upload changes that affect displayed data.
+- Cache at least one list or dashboard summary for 60 seconds using Laravel Cache (`Cache::remember()`).
+- Use a unified generation-aware cache key strategy for contact listings (`contacts:list:v1:{generation}:query:{hash}` controlled by a lock-protected ULID token at `contacts:list:v1:generation`) for all queries (including the default page and parameterized `search`, `page`, `per_page` queries), and `dashboard:summary:v1`.
+- Invalidate affected keys (via generation-token rotation or `Cache::forget()`) after successful create/update/delete and upload changes that affect displayed data.
 - Ensure errors do not invalidate or populate cache with partial data.
 - Provide a safe local-only clear mechanism (Artisan command preferred; UI button may call a protected local endpoint).
 - README must explain the cached data, TTL, rationale and invalidation.
@@ -131,12 +131,12 @@ The exact route implementation may vary, but every required operation must be do
 ## 8. File handling
 
 - Store files on Laravel's `public` disk and run `php artisan storage:link`.
-- Enforce maximum 2 MB and the JPG, PNG allow-list.
+- Enforce maximum 2 MB and the scenario's JPG, PNG, SVG allow-list.
 - Verify content using Laravel validation and server-side file inspection; never trust extension alone.
 - Generate server-side filenames; do not use the original filename as a storage path.
 - Prevent path traversal and restrict upload destinations.
 - Delete superseded files only after the database update succeeds; clean up newly uploaded files if persistence fails.
-- Reject SVG uploads; do not accept or publish SVG files.
+- Validate and sanitize SVG uploads using native PHP `DOMDocument` with external entity/network access disabled, rejecting scripts, event handlers, `<foreignObject>`/embedded active elements and unsafe URL references. Do not publish raw untrusted SVG.
 - Return public URLs/paths in JSON only after successful storage.
 
 ## 9. Error handling, logging and observability

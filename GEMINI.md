@@ -3,6 +3,10 @@
 
 This repository contains a Laravel application. Complete the following setup before working on the user's request.
 
+## Authoritative Assessment Specification
+
+The original assessment specification PDF located at `docs/Scenario_Test_Invoice_Contacts_Manager.pdf` is the authoritative assessment specification for the FedaCash Mini Invoice & Contacts Manager project. All implementation decisions and project documentation must remain aligned with `docs/Scenario_Test_Invoice_Contacts_Manager.pdf`.
+
 ## Prerequisites
 
 Verify that PHP and Composer are available:

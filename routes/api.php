@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ContactController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -19,3 +20,5 @@ Route::get('/health', function () {
         'version' => 'v1',
     ]);
 })->name('api.v1.health');
+
+Route::apiResource('contacts', ContactController::class);
