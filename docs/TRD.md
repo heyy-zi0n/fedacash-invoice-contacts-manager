@@ -131,12 +131,12 @@ The exact route implementation may vary, but every required operation must be do
 ## 8. File handling
 
 - Store files on Laravel's `public` disk and run `php artisan storage:link`.
-- Enforce maximum 2 MB and the scenario's JPG, PNG, SVG allow-list.
+- Enforce maximum 2 MB and the JPG, PNG allow-list.
 - Verify content using Laravel validation and server-side file inspection; never trust extension alone.
 - Generate server-side filenames; do not use the original filename as a storage path.
 - Prevent path traversal and restrict upload destinations.
 - Delete superseded files only after the database update succeeds; clean up newly uploaded files if persistence fails.
-- Sanitize SVG or reject it. Do not publish raw untrusted SVG.
+- Reject SVG uploads; do not accept or publish SVG files.
 - Return public URLs/paths in JSON only after successful storage.
 
 ## 9. Error handling, logging and observability

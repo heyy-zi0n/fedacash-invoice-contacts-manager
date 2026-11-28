@@ -65,9 +65,9 @@ Each invoice has: `id`, `contact_id`, `amount`, `due_date`, `description`, `stat
 - Allow a company logo upload and use it in invoice previews.
 - Allow an optional profile image per contact.
 - Store uploads using Laravel's public storage disk (`storage/app/public` or equivalent) and expose them through the public storage symlink.
-- Enforce the scenario's file-type allow-list (JPG, PNG, SVG) and a maximum size of 2 MB.
+- Enforce the accepted file-type allow-list (JPG, PNG) and a maximum size of 2 MB.
 - Do not trust the client-supplied filename or MIME type.
-- SVG files require additional safety handling before public display; see `Security.md`. If safe SVG sanitization cannot be implemented and tested, reject SVG rather than publish unsanitized active content.
+- Reject SVG uploads rather than publish active XML/script-capable content; see `Security.md`.
 
 ### 5.4 Invoice preview
 
