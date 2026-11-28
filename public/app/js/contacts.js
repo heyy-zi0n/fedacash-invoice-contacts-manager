@@ -188,16 +188,20 @@ function renderContactsTable(contacts) {
             className: 'hover:bg-slate-50/80 transition-colors',
         });
 
-        // 1. Avatar + Name cell
+        // 1. Avatar + Name + Company subtitle cell (matches Invoices page Contact cell)
         const nameTd = createElement('td', { className: 'px-5 py-3.5 whitespace-nowrap' });
-        const nameFlex = createElement('div', { className: 'flex items-center gap-3' });
-        const avatar = createAvatarNode(contact, 'md');
+        const nameFlex = createElement('div', { className: 'flex items-center gap-2.5' });
+        const avatar = createAvatarNode(contact, 'sm');
         const nameTextWrap = createElement('div');
         const nameTitle = createElement('div', {
             className: 'font-semibold text-text-primary',
             text: contact.name,
         });
-        nameTextWrap.appendChild(nameTitle);
+        const nameCompany = createElement('div', {
+            className: 'text-xs text-text-secondary',
+            text: contact.company || '',
+        });
+        nameTextWrap.append(nameTitle, nameCompany);
         nameFlex.append(avatar, nameTextWrap);
         nameTd.appendChild(nameFlex);
 
