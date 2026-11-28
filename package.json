@@ -3,10 +3,13 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build:css": "tailwindcss -i ./resources/css/app.css -o ./public/app/assets/css/app.css --minify",
+        "watch:css": "tailwindcss -i ./resources/css/app.css -o ./public/app/assets/css/app.css --watch",
+        "build": "tailwindcss -i ./resources/css/app.css -o ./public/app/assets/css/app.css --minify",
         "dev": "vite"
     },
     "devDependencies": {
+        "@tailwindcss/cli": "^4.0.0",
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",
