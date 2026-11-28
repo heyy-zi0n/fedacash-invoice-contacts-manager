@@ -51,7 +51,8 @@ Constraints and indexes:
 - Foreign key `contact_id` references `contacts.id`.
 - Use `ON DELETE RESTRICT` (or equivalent) to prevent deleting a contact with invoices.
 - Index `contact_id`, `status` and `due_date`.
-- Use decimal arithmetic for monetary values; do not use FLOAT/DOUBLE.
+- Use decimal arithmetic (`DECIMAL(12,2)`) for monetary values; do not use FLOAT/DOUBLE. Amounts are stored without a currency column in MySQL and formatted in **USD** (`$1,850.00`) in the frontend UI.
+- Invoice `id` remains a numeric `BIGINT UNSIGNED` in the database and REST API payloads/URLs, and is formatted as `INV-0001` for human-readable display in the UI.
 - Validate status at the application layer and, if appropriate for the chosen migration style, with a database constraint.
 
 ## 4. `company_settings` table
@@ -87,7 +88,10 @@ Invoice list queries should eager-load the contact relationship to avoid N+1 que
 
 ## 7. Seed data
 
-Seed 3–5 sample contacts and 3–5 sample invoices as required by the assessment. Use clearly fictional sample data. Ensure every seeded invoice references a seeded contact. Seed a company settings row if required by the implementation.
+Seed 3–5 sample contacts and 3–5 sample invoices as required by the assessment. The implemented seeders (`DatabaseSeeder`) idempotently seed:
+- **1 company settings singleton row** (`CompanySettingSeeder`, `id = 1`).
+- **4 sample contacts** (`ContactSeeder`).
+- **5 sample invoices** (`InvoiceSeeder`) distributed across `draft`, `sent`, and `paid` statuses and linked to the seeded contacts.
 
 ## 8. Migration order
 
@@ -100,18 +104,14 @@ Use reversible Laravel migrations. Avoid editing an already-applied migration to
 
 ## 9. Cache keys and dependencies
 
-Suggested keys:
-- `contacts:list:v1:generation` & `contacts:list:v1:{generation}:query:{hash}` (unified lock-protected ULID generation-scoped keys for both default and parameterized `search`, `page`, and `per_page` contact listing queries)
-- `invoices:list:v1`
-- `dashboard:summary:v1`
-- `company:settings:v1`
+Implemented keys (via `ContactCacheService` and `InvoiceCacheService`):
+- `contacts:list:v1:generation` (lock key: `contacts:list:v1:lock`) & `contacts:list:v1:{generation}:query:{sha256_hash}` (unified lock-protected ULID generation-scoped keys for both default and parameterized `search`, `page`, and `per_page` contact listing queries).
+- `invoices:list:v1:generation` (lock key: `invoices:list:v1:lock`) & `invoices:list:v1:{generation}:query:{sha256_hash}` (unified lock-protected ULID generation-scoped keys for both default and parameterized `status`, `contact_id`, `search`, `page`, and `per_page` invoice listing queries).
 
-Invalidate:
-- Contacts list after contact create/update/delete or profile-image change.
-- Invoice list and dashboard summary after invoice create/update/delete.
-- Dashboard summary after contact create/delete if it includes contact count.
-- Company settings cache after logo create/replace/remove.
-- Any invoice preview cache (if introduced) after invoice, contact or logo changes.
+Invalidate (by rotating the ULID generation token under an exclusive cache lock):
+- Contacts list cache after contact create/update/delete, profile-image upload/removal, or invoice create/delete/contact-reassignment (which changes `invoices_count`).
+- Invoices list cache after invoice create/update/delete, contact update, or contact profile-image upload/removal (which changes the eager-loaded contact summary embedded in invoice resources).
+- Manual invalidation of both contact and invoice caches via `php artisan app:cache-clear`.
 
 Cache TTL: 60 seconds.
 

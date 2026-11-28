@@ -34,12 +34,12 @@ Laravel version may use `CACHE_DRIVER` instead of `CACHE_STORE`; follow the sele
 
 ## 3. Frontend configuration
 
-The static frontend should have one API configuration file, for example `public/app/assets/js/config.js`.
+The static frontend centralizes API configuration and HTTP requests in `public/app/js/api.js`.
 
 For the recommended same-origin local setup:
 
 ```javascript
-export const API_BASE_URL = "/api/v1";
+export const API_BASE_URL = '/api/v1';
 ```
 
 If a separate local origin is genuinely required, configure the API base URL explicitly and configure Laravel CORS for that exact origin. Frontend configuration must never contain database passwords, application keys or other server secrets.
@@ -54,19 +54,21 @@ If a separate local origin is genuinely required, configure the API base URL exp
 
 ## 5. Local setup commands
 
-Typical setup sequence (confirm commands against the installed Laravel version):
+Setup sequence for local execution:
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-# Create the MySQL database and least-privilege application user first.
+# Create the MySQL database (fedacash_invoice_manager) and least-privilege application user first.
 php artisan migrate --seed
 php artisan storage:link
 php artisan serve
 ```
 
-Serve the static frontend from the Laravel public directory, for example `http://127.0.0.1:8000/app/`, and use `/api/v1` for API calls.
+- Serve the static frontend from the Laravel public directory at `http://127.0.0.1:8000/app/` (`/` redirects to `/app/`) and use `/api/v1` for API calls.
+- The compiled Tailwind CSS bundle (`public/app/assets/css/app.css`) is committed to the repository, so Node.js/npm is not required merely to run the application. To rebuild CSS after styling changes, run `npm install && npm run build:css`.
+- To manually rotate cached contact and invoice listings, run `php artisan app:cache-clear`.
 
 ## 6. Git and secret handling
 

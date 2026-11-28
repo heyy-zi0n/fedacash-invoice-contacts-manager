@@ -88,7 +88,8 @@ The static client is served from `/app/`. API endpoints are under `/api/v1/`. Us
 - `invoices` belongs to one contact.
 - `invoices.contact_id` is a non-null foreign key.
 - Prefer `RESTRICT`/`NO ACTION` when deleting a contact with invoices, and return a clear conflict response; do not silently orphan or cascade-delete financial records.
-- Invoice amount must be numeric and greater than zero; store as fixed-precision decimal, not floating point.
+- Invoice amount must be numeric and greater than zero; store as fixed-precision decimal (`DECIMAL(12,2)`), not floating point. The database stores amounts currency-agnostically while the frontend formats amounts in **USD** (`$1,850.00`).
+- Invoice identifiers are numeric (`BIGINT UNSIGNED`) in the database and all API routes/payloads, and formatted as zero-padded display codes (`INV-0001`) in the frontend UI and printable preview.
 - Status is restricted to `draft`, `sent`, `paid`.
 - Store upload paths, not binary image data, in database records.
 - Company logo is a singleton setting for this assessment.
@@ -99,33 +100,32 @@ Base path: `/api/v1`.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/contacts` | List contacts (supports optional `search`, `page`, `per_page` up to 100) |
-| POST | `/contacts` | Create contact |
-| GET | `/contacts/{id}` | Show contact |
-| PUT/PATCH | `/contacts/{id}` | Update contact (`PUT` full update, `PATCH` partial update) |
+| GET | `/health` | Service health check (`status`, `service`, `version`) |
+| GET | `/contacts` | List contacts (supports optional `search`, `page`, `per_page` up to 100; cached 60s) |
+| POST | `/contacts` | Create contact (accepts optional `profile_image` file in `multipart/form-data`) |
+| GET | `/contacts/{id}` | Show contact with `invoices_count` |
+| PUT/PATCH | `/contacts/{id}` | Update contact (`PUT` full update, `PATCH` partial update; accepts optional `profile_image`) |
 | DELETE | `/contacts/{id}` | Delete contact (returns `409 Conflict` if linked invoices exist) |
-| GET | `/invoices` | List invoices with contact |
+| POST | `/contacts/{id}/profile-image` | Upload/replace contact profile image (`multipart/form-data`, field `profile_image`) |
+| DELETE | `/contacts/{id}/profile-image` | Remove contact profile image |
+| GET | `/invoices` | List invoices with eager-loaded contact (supports `status`, `contact_id`, `search`, `page`, `per_page` up to 100; cached 60s) |
 | POST | `/invoices` | Create invoice |
-| GET | `/invoices/{id}` | Show invoice with contact |
-| PUT/PATCH | `/invoices/{id}` | Update invoice |
+| GET | `/invoices/{id}` | Show invoice with eager-loaded contact |
+| PUT/PATCH | `/invoices/{id}` | Update invoice (`PUT` full update, `PATCH` partial update) |
 | DELETE | `/invoices/{id}` | Delete invoice |
-| GET | `/settings/company` | Read company settings/logo URL |
-| POST | `/settings/company/logo` | Upload/replace company logo |
+| GET | `/settings/company` | Read singleton company settings (`company_logo_url`, `updated_at`) |
+| POST | `/settings/company/logo` | Upload/replace company logo (`multipart/form-data`, field `logo`) |
 | DELETE | `/settings/company/logo` | Remove company logo |
-| POST | `/contacts/{id}/profile-image` | Upload/replace contact image |
-| DELETE | `/contacts/{id}/profile-image` | Remove contact image |
-| GET | `/dashboard/summary` | Optional summary statistics |
-| POST | `/cache/clear` | Clear assessment cache (local/dev use) |
 
-The exact route implementation may vary, but every required operation must be documented in README with method, URL, sample request and sample response. Do not expose a destructive cache-clear endpoint without restricting it to the local assessment environment or adding appropriate authorization.
+Dashboard summary metrics are aggregated client-side from the cached `/api/v1/contacts` and `/api/v1/invoices` endpoints across all pages, and manual cache clearing is provided via the local Artisan command `php artisan app:cache-clear` rather than exposing an unauthenticated HTTP cache-clear endpoint.
 
 ## 7. Caching
 
-- Cache at least one list or dashboard summary for 60 seconds using Laravel Cache (`Cache::remember()`).
-- Use a unified generation-aware cache key strategy for contact listings (`contacts:list:v1:{generation}:query:{hash}` controlled by a lock-protected ULID token at `contacts:list:v1:generation`) for all queries (including the default page and parameterized `search`, `page`, `per_page` queries), and `dashboard:summary:v1`.
-- Invalidate affected keys (via generation-token rotation or `Cache::forget()`) after successful create/update/delete and upload changes that affect displayed data.
+- Cache paginated/searched/filtered contact and invoice listings for 60 seconds using Laravel Cache (`Cache::remember()`).
+- Use a unified generation-aware cache key strategy in both `ContactCacheService` (`contacts:list:v1:{generation}:query:{hash}` controlled by a lock-protected ULID token at `contacts:list:v1:generation`) and `InvoiceCacheService` (`invoices:list:v1:{generation}:query:{hash}` controlled by a lock-protected ULID token at `invoices:list:v1:generation`).
+- Invalidate affected keys via generation-token rotation after successful create/update/delete and upload changes that affect displayed data (including cross-entity invalidation when contact updates/avatars affect invoice listings or when invoice creation/deletion/reassignment affects `invoices_count` on contacts).
 - Ensure errors do not invalidate or populate cache with partial data.
-- Provide a safe local-only clear mechanism (Artisan command preferred; UI button may call a protected local endpoint).
+- Provide a safe local-only clear mechanism via the Artisan command `php artisan app:cache-clear`.
 - README must explain the cached data, TTL, rationale and invalidation.
 
 ## 8. File handling
