@@ -22,9 +22,18 @@ class CompanySetting extends Model
      */
     public static function singleton(): self
     {
-        return self::query()->firstOrCreate(
-            ['id' => self::SINGLETON_ID],
-            ['company_logo_path' => null]
-        );
+        $existing = self::query()->orderBy('id')->first();
+
+        if ($existing !== null) {
+            return $existing;
+        }
+
+        $setting = new self([
+            'company_logo_path' => null,
+        ]);
+        $setting->id = self::SINGLETON_ID;
+        $setting->save();
+
+        return $setting;
     }
 }

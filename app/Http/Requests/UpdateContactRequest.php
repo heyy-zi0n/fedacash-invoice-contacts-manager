@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Services\PublicImageStorageService;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateContactRequest extends FormRequest
@@ -52,7 +53,21 @@ class UpdateContactRequest extends FormRequest
             'email' => [...$presence, 'string', 'email:rfc', 'max:255'],
             'phone' => [...$presence, 'string', 'max:40', 'regex:/^[0-9+\-\s().]+$/'],
             'company' => [...$presence, 'string', 'max:180'],
+            'profile_image' => PublicImageStorageService::validationRules(false),
         ];
+    }
+
+    /**
+     * Return only the contact database attributes from validated input.
+     *
+     * @return array<string, string>
+     */
+    public function contactAttributes(): array
+    {
+        /** @var array<string, string> $attributes */
+        $attributes = $this->safe()->only(['name', 'email', 'phone', 'company']);
+
+        return $attributes;
     }
 
     /**

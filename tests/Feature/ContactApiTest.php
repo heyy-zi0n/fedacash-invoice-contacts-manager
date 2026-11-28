@@ -48,6 +48,7 @@ class ContactApiTest extends TestCase
                         'email' => 'amina@example.test',
                         'phone' => '+233 24 555 0142',
                         'company' => 'Koforidua Agro Trading Ltd',
+                        'profile_image_url' => null,
                         'invoices_count' => 1,
                         'created_at' => $contact->created_at->toISOString(),
                         'updated_at' => $contact->updated_at->toISOString(),
@@ -452,5 +453,37 @@ class ContactApiTest extends TestCase
         $this->getJson('/api/v1/contacts?search=Sahel&per_page=5')
             ->assertOk()
             ->assertJsonCount(1, 'data');
+    }
+
+    public function test_empty_patch_request_does_not_rotate_cache_generation_tokens_while_real_updates_do_and_failed_updates_do_not(): void
+    {
+        $cacheService = app(ContactCacheService::class);
+
+        $contact = Contact::factory()->create([
+            'name' => 'Stable Name',
+            'company' => 'Stable Co',
+        ]);
+
+        // Warm cache
+        $this->getJson('/api/v1/contacts')->assertOk();
+        $initialToken = $cacheService->getGenerationToken();
+
+        // 1. Empty PATCH {} must not rotate generation token
+        $this->patchJson("/api/v1/contacts/{$contact->id}", [])
+            ->assertOk()
+            ->assertJsonPath('data.name', 'Stable Name');
+        $this->assertSame($initialToken, $cacheService->getGenerationToken());
+
+        // 2. Failed PATCH (422) must not rotate generation token
+        $this->patchJson("/api/v1/contacts/{$contact->id}", [
+            'email' => 'not-a-valid-email',
+        ])->assertUnprocessable();
+        $this->assertSame($initialToken, $cacheService->getGenerationToken());
+
+        // 3. Real PATCH update rotates generation token
+        $this->patchJson("/api/v1/contacts/{$contact->id}", [
+            'company' => 'Changed Co',
+        ])->assertOk();
+        $this->assertNotSame($initialToken, $cacheService->getGenerationToken());
     }
 }

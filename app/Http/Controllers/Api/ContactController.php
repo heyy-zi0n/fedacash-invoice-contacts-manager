@@ -8,15 +8,20 @@ use App\Http\Requests\UpdateContactRequest;
 use App\Http\Resources\ContactResource;
 use App\Models\Contact;
 use App\Services\ContactCacheService;
+use App\Services\InvoiceCacheService;
+use App\Services\PublicImageStorageService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ContactController extends Controller
 {
     public function __construct(
-        private readonly ContactCacheService $contactCache
+        private readonly ContactCacheService $contactCache,
+        private readonly InvoiceCacheService $invoiceCache,
+        private readonly PublicImageStorageService $imageStorage
     ) {}
 
     /**
@@ -89,11 +94,37 @@ class ContactController extends Controller
     }
 
     /**
-     * Store a newly created contact and invalidate cached contact listings.
+     * Store a newly created contact (with optional profile_image) and invalidate cached contact listings.
      */
     public function store(StoreContactRequest $request): JsonResponse
     {
-        $contact = Contact::query()->create($request->validated());
+        $attributes = $request->contactAttributes();
+
+        if ($request->hasFile('profile_image')) {
+            $contact = null;
+
+            $this->imageStorage->storeAndReplace(
+                $request->file('profile_image'),
+                'contacts',
+                'profile_image',
+                function (string $newPath) use ($attributes, &$contact): ?string {
+                    $created = Contact::query()->create([
+                        ...$attributes,
+                        'profile_image_path' => $newPath,
+                    ]);
+
+                    $contact = Contact::query()
+                        ->whereKey($created->id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    return null;
+                }
+            );
+        } else {
+            $contact = Contact::query()->create($attributes);
+        }
+
         $contact->setAttribute('invoices_count', 0);
 
         $this->contactCache->invalidate();
@@ -118,14 +149,52 @@ class ContactController extends Controller
     }
 
     /**
-     * Update the specified contact and invalidate cached contact listings.
+     * Update the specified contact (with optional profile_image) and invalidate contact & invoice caches
+     * only when an actual modification occurs.
      */
     public function update(UpdateContactRequest $request, Contact $contact): JsonResponse
     {
-        $contact->update($request->validated());
-        $contact->loadCount('invoices');
+        $attributes = $request->contactAttributes();
+        $hasModified = false;
 
-        $this->contactCache->invalidate();
+        if ($request->hasFile('profile_image')) {
+            $this->imageStorage->storeAndReplace(
+                $request->file('profile_image'),
+                'contacts',
+                'profile_image',
+                function (string $newPath) use ($contact, $attributes): ?string {
+                    $locked = Contact::query()
+                        ->whereKey($contact->id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    $previousPath = $locked->profile_image_path;
+
+                    $locked->update([
+                        ...$attributes,
+                        'profile_image_path' => $newPath,
+                    ]);
+
+                    return $previousPath;
+                }
+            );
+
+            $hasModified = true;
+        } elseif ($attributes !== []) {
+            $contact->fill($attributes);
+
+            if ($contact->isDirty()) {
+                $contact->save();
+                $hasModified = true;
+            }
+        }
+
+        $contact->refresh()->loadCount('invoices');
+
+        if ($hasModified) {
+            $this->contactCache->invalidate();
+            $this->invoiceCache->invalidate();
+        }
 
         return response()->json([
             'data' => (new ContactResource($contact))->resolve($request),
@@ -134,24 +203,49 @@ class ContactController extends Controller
     }
 
     /**
-     * Remove the specified contact if no invoices are linked to it.
+     * Remove the specified contact inside a row-locked transaction if no invoices are linked to it,
+     * and delete its profile image file only after the transaction commits.
      */
     public function destroy(Contact $contact): JsonResponse
     {
-        if ($contact->invoices()->exists()) {
+        /** @var array{deleted: bool, previous_image_path: ?string} $result */
+        $result = DB::transaction(function () use ($contact): array {
+            $locked = Contact::query()
+                ->whereKey($contact->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $previousImagePath = $locked->profile_image_path;
+
+            if ($locked->invoices()->exists()) {
+                return [
+                    'deleted' => false,
+                    'previous_image_path' => null,
+                ];
+            }
+
+            try {
+                $locked->delete();
+            } catch (QueryException) {
+                return [
+                    'deleted' => false,
+                    'previous_image_path' => null,
+                ];
+            }
+
+            return [
+                'deleted' => true,
+                'previous_image_path' => $previousImagePath,
+            ];
+        });
+
+        if (! $result['deleted']) {
             return response()->json([
                 'message' => 'Cannot delete this contact because one or more invoices are linked to it.',
             ], 409);
         }
 
-        try {
-            $contact->delete();
-        } catch (QueryException) {
-            return response()->json([
-                'message' => 'Cannot delete this contact because one or more invoices are linked to it.',
-            ], 409);
-        }
-
+        $this->imageStorage->deleteFile($result['previous_image_path']);
         $this->contactCache->invalidate();
 
         return response()->json([
