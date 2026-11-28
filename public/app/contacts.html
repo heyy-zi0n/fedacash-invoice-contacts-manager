@@ -6,27 +6,27 @@
     <title>Contacts — FedaCash Mini Invoice &amp; Contacts Manager</title>
     <link rel="stylesheet" href="/app/assets/css/app.css">
 </head>
-<body class="min-h-screen bg-[#F6F7F9] text-[#17202A] flex flex-col">
+<body class="min-h-screen bg-page-bg text-text-primary flex flex-col">
     <!-- Top Application Navigation -->
-    <header class="bg-[#FFFFFF] border-b border-[#E4E7EC] sticky top-0 z-30">
+    <header class="bg-surface border-b border-border-subtle sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-8">
-                    <a href="/app/index.html" class="flex items-center gap-2.5 text-[#17202A] font-semibold text-base tracking-tight focus:outline-none focus:ring-2 focus:ring-[#3157D5] rounded-lg px-1 py-1">
-                        <span class="w-8 h-8 rounded-lg bg-[#3157D5] text-white flex items-center justify-center font-bold text-sm" aria-hidden="true">FC</span>
+                    <a href="/app/index.html" class="flex items-center gap-2.5 text-text-primary font-semibold text-base tracking-tight focus:outline-none focus:ring-2 focus:ring-accent rounded-lg px-1 py-1">
+                        <span class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center font-bold text-sm" aria-hidden="true">FC</span>
                         <span>FedaCash Manager</span>
                     </a>
                     <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
-                        <a href="/app/index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50 transition-colors">Dashboard</a>
-                        <a href="/app/contacts.html" aria-current="page" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#3157D5] bg-[#EEF2FF]">Contacts</a>
-                        <a href="/app/invoices.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50 transition-colors">Invoices</a>
+                        <a href="/app/index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50 transition-colors">Dashboard</a>
+                        <a href="/app/contacts.html" aria-current="page" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-accent bg-accent-soft">Contacts</a>
+                        <a href="/app/invoices.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50 transition-colors">Invoices</a>
                     </nav>
                 </div>
                 <div class="flex items-center gap-3">
-                    <a href="/app/invoices.html" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <a href="/app/invoices.html" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border border-border-subtle bg-surface text-xs font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                         View Invoices
                     </a>
-                    <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-[#E4E7EC] text-[#667085] hover:text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -35,10 +35,10 @@
             </div>
         </div>
         <!-- Mobile Navigation Drawer -->
-        <nav id="mobile-nav-menu" class="hidden md:hidden border-t border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3 space-y-1" aria-label="Mobile Primary">
-            <a href="/app/index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50">Dashboard</a>
-            <a href="/app/contacts.html" aria-current="page" class="block px-3 py-2 rounded-lg text-sm font-semibold text-[#3157D5] bg-[#EEF2FF]">Contacts</a>
-            <a href="/app/invoices.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50">Invoices</a>
+        <nav id="mobile-nav-menu" class="hidden border-t border-border-subtle bg-surface px-4 py-3 space-y-1" aria-label="Mobile Primary">
+            <a href="/app/index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50">Dashboard</a>
+            <a href="/app/contacts.html" aria-current="page" class="block px-3 py-2 rounded-lg text-sm font-semibold text-accent bg-accent-soft">Contacts</a>
+            <a href="/app/invoices.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50">Invoices</a>
         </nav>
     </header>
 
@@ -48,13 +48,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
                 <div class="flex items-center gap-2.5">
-                    <h1 id="contacts-table-heading" class="text-2xl font-bold text-[#17202A] tracking-tight">Contacts</h1>
-                    <span id="contacts-total-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/80 text-[#17202A]">0</span>
+                    <h1 id="contacts-table-heading" class="text-2xl font-bold text-text-primary tracking-tight">Contacts</h1>
+                    <span id="contacts-total-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/80 text-text-primary">0</span>
                 </div>
-                <p class="mt-1 text-sm text-[#667085]">Manage business contacts, client companies, and profile avatars linked to your invoices.</p>
+                <p class="mt-1 text-sm text-text-secondary">Manage business contacts, client companies, and profile avatars linked to your invoices.</p>
             </div>
             <div class="flex items-center gap-3">
-                <button id="open-add-contact-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium shadow-xs focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#3157D5] transition-colors">
+                <button id="open-add-contact-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                     </svg>
@@ -64,7 +64,7 @@
         </div>
 
         <!-- Search & Filter Toolbar -->
-        <search aria-label="Search contacts" class="block bg-[#FFFFFF] border border-[#E4E7EC] rounded-xl p-4 mb-6 shadow-2xs">
+        <search aria-label="Search contacts" class="block bg-surface border border-border-subtle rounded-xl p-4 mb-6 shadow-2xs">
             <form id="contacts-search-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <div class="relative flex-1">
                     <label for="contacts-search-input" class="sr-only">Search contacts by name, email, or company</label>
@@ -77,14 +77,14 @@
                         autocapitalize="none"
                         spellcheck="false"
                         placeholder="Search contacts by name, email, or company..."
-                        class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] placeholder-[#667085] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                        class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                     >
                 </div>
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="px-4 py-2 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button type="submit" class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent">
                         Search
                     </button>
-                    <button id="contacts-clear-search-btn" type="button" class="px-3.5 py-2 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button id="contacts-clear-search-btn" type="button" class="px-3.5 py-2 rounded-lg border border-border-subtle bg-surface text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                         Reset
                     </button>
                 </div>
@@ -92,34 +92,34 @@
         </search>
 
         <!-- Contacts Data Card -->
-        <section class="bg-[#FFFFFF] border border-[#E4E7EC] rounded-xl shadow-2xs overflow-hidden">
+        <section class="bg-surface border border-border-subtle rounded-xl shadow-2xs overflow-hidden">
             <!-- Loading State -->
             <div id="contacts-loading-state" class="p-12 text-center">
-                <div class="inline-block w-7 h-7 border-2 border-[#3157D5] border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div>
-                <p class="text-sm font-medium text-[#667085]">Loading contacts...</p>
+                <div class="inline-block w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div>
+                <p class="text-sm font-medium text-text-secondary">Loading contacts...</p>
             </div>
 
             <!-- Error State -->
             <div id="contacts-error-state" class="hidden p-12 text-center">
-                <p id="contacts-error-message" class="text-sm font-medium text-[#B42318] mb-4"></p>
-                <button id="contacts-retry-btn" type="button" class="px-4 py-2 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                <p id="contacts-error-message" class="text-sm font-medium text-danger mb-4"></p>
+                <button id="contacts-retry-btn" type="button" class="px-4 py-2 rounded-lg border border-border-subtle bg-surface text-sm font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                     Try Again
                 </button>
             </div>
 
             <!-- Empty State -->
             <div id="contacts-empty-state" class="hidden p-12 text-center">
-                <div class="w-12 h-12 rounded-full bg-slate-100 text-[#667085] mx-auto flex items-center justify-center mb-3" aria-hidden="true">
+                <div class="w-12 h-12 rounded-full bg-slate-100 text-text-secondary mx-auto flex items-center justify-center mb-3" aria-hidden="true">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
                     </svg>
                 </div>
-                <h2 class="text-base font-semibold text-[#17202A]">No contacts found</h2>
-                <p id="contacts-empty-subtitle" class="mt-1 text-sm text-[#667085] max-w-md mx-auto">
+                <h2 class="text-base font-semibold text-text-primary">No contacts found</h2>
+                <p id="contacts-empty-subtitle" class="mt-1 text-sm text-text-secondary max-w-md mx-auto">
                     Add your first business contact so you can associate invoices with that person or company.
                 </p>
                 <div class="mt-5">
-                    <button id="empty-add-contact-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button id="empty-add-contact-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent">
                         Add Contact
                     </button>
                 </div>
@@ -127,8 +127,8 @@
 
             <!-- Responsive Table Wrapper -->
             <div id="contacts-table-wrapper" class="hidden overflow-x-auto" tabindex="0" role="region" aria-labelledby="contacts-table-heading">
-                <table class="min-w-full divide-y divide-[#E4E7EC] text-left text-sm">
-                    <thead class="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-[#667085]">
+                <table class="min-w-full divide-y divide-border-subtle text-left text-sm">
+                    <thead class="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-text-secondary">
                         <tr>
                             <th scope="col" class="px-5 py-3.5">Contact</th>
                             <th scope="col" class="px-5 py-3.5">Email</th>
@@ -138,7 +138,7 @@
                             <th scope="col" class="px-5 py-3.5 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="contacts-table-body" class="divide-y divide-[#E4E7EC] bg-[#FFFFFF]"></tbody>
+                    <tbody id="contacts-table-body" class="divide-y divide-border-subtle bg-surface"></tbody>
                 </table>
             </div>
 
@@ -148,10 +148,10 @@
     </main>
 
     <!-- Create / Edit Contact Modal Dialog -->
-    <dialog id="contact-modal" aria-labelledby="contact-modal-title" class="m-auto rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-0 shadow-xl max-w-lg w-[calc(100%-2rem)] text-[#17202A]">
-        <div class="px-6 py-4 border-b border-[#E4E7EC] flex items-center justify-between">
-            <h2 id="contact-modal-title" class="text-lg font-semibold text-[#17202A]">Add Contact</h2>
-            <button id="close-contact-modal-btn" type="button" aria-label="Close modal" class="text-[#667085] hover:text-[#17202A] p-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+    <dialog id="contact-modal" aria-labelledby="contact-modal-title" class="m-auto rounded-xl border border-border-subtle bg-surface p-0 shadow-xl max-w-lg w-[calc(100%-2rem)] text-text-primary">
+        <div class="px-6 py-4 border-b border-border-subtle flex items-center justify-between">
+            <h2 id="contact-modal-title" class="text-lg font-semibold text-text-primary">Add Contact</h2>
+            <button id="close-contact-modal-btn" type="button" aria-label="Close modal" class="text-text-secondary hover:text-text-primary p-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
                 ✕
             </button>
         </div>
@@ -159,12 +159,12 @@
         <form id="contact-form" novalidate class="p-6 space-y-4">
             <input type="hidden" id="contact-id-input" name="contact_id" value="">
 
-            <div data-form-general-error class="hidden rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-[#B42318]" role="alert"></div>
+            <div data-form-general-error class="hidden rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-danger" role="alert"></div>
 
             <!-- Name -->
             <div>
-                <label for="contact-name-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Full Name <span class="text-[#B42318] font-normal">(Required)</span>
+                <label for="contact-name-input" class="block text-sm font-medium text-text-primary mb-1">
+                    Full Name <span class="text-danger font-normal">(Required)</span>
                 </label>
                 <input
                     id="contact-name-input"
@@ -175,15 +175,15 @@
                     autocomplete="name"
                     placeholder="e.g. Amina Mensah"
                     aria-describedby="contact-name-error"
-                    class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                    class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                 >
-                <p id="contact-name-error" data-error-for="name" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="contact-name-error" data-error-for="name" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Email -->
             <div>
-                <label for="contact-email-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Email Address <span class="text-[#B42318] font-normal">(Required)</span>
+                <label for="contact-email-input" class="block text-sm font-medium text-text-primary mb-1">
+                    Email Address <span class="text-danger font-normal">(Required)</span>
                 </label>
                 <input
                     id="contact-email-input"
@@ -194,15 +194,15 @@
                     autocomplete="email"
                     placeholder="e.g. amina.mensah@company.test"
                     aria-describedby="contact-email-error"
-                    class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                    class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                 >
-                <p id="contact-email-error" data-error-for="email" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="contact-email-error" data-error-for="email" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Phone -->
             <div>
-                <label for="contact-phone-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Phone Number <span class="text-[#B42318] font-normal">(Required)</span>
+                <label for="contact-phone-input" class="block text-sm font-medium text-text-primary mb-1">
+                    Phone Number <span class="text-danger font-normal">(Required)</span>
                 </label>
                 <input
                     id="contact-phone-input"
@@ -213,16 +213,16 @@
                     autocomplete="tel"
                     placeholder="e.g. +233 24 555 0142"
                     aria-describedby="contact-phone-hint contact-phone-error"
-                    class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                    class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                 >
-                <p id="contact-phone-hint" class="mt-1 text-xs text-[#667085]">Digits, spaces, and +, -, (, ), . symbols allowed.</p>
-                <p id="contact-phone-error" data-error-for="phone" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="contact-phone-hint" class="mt-1 text-xs text-text-secondary">Digits, spaces, and +, -, (, ), . symbols allowed.</p>
+                <p id="contact-phone-error" data-error-for="phone" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Company -->
             <div>
-                <label for="contact-company-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Company <span class="text-[#B42318] font-normal">(Required)</span>
+                <label for="contact-company-input" class="block text-sm font-medium text-text-primary mb-1">
+                    Company <span class="text-danger font-normal">(Required)</span>
                 </label>
                 <input
                     id="contact-company-input"
@@ -233,24 +233,24 @@
                     autocomplete="organization"
                     placeholder="e.g. Koforidua Agro Trading Ltd"
                     aria-describedby="contact-company-error"
-                    class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                    class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                 >
-                <p id="contact-company-error" data-error-for="company" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="contact-company-error" data-error-for="company" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Optional Profile Image Upload -->
-            <div class="pt-1 border-t border-[#E4E7EC]">
-                <label for="contact-image-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Profile Image <span class="text-[#667085] font-normal">(Optional — JPG, PNG, or SVG, max 2 MB)</span>
+            <div class="pt-1 border-t border-border-subtle">
+                <label for="contact-image-input" class="block text-sm font-medium text-text-primary mb-1">
+                    Profile Image <span class="text-text-secondary font-normal">(Optional — JPG, PNG, or SVG, max 2 MB)</span>
                 </label>
 
                 <!-- Current Profile Image Preview when editing -->
-                <div id="current-contact-image-box" class="hidden mb-2.5 flex items-center justify-between gap-3 p-2.5 rounded-lg border border-[#E4E7EC] bg-slate-50">
+                <div id="current-contact-image-box" class="hidden mb-2.5 items-center justify-between gap-3 p-2.5 rounded-lg border border-border-subtle bg-slate-50">
                     <div class="flex items-center gap-2.5">
-                        <div id="current-contact-image-preview" class="w-10 h-10 rounded-full overflow-hidden border border-[#E4E7EC] bg-[#FFFFFF] flex items-center justify-center"></div>
-                        <span class="text-xs font-medium text-[#17202A]">Current profile image</span>
+                        <div id="current-contact-image-preview" class="w-10 h-10 rounded-full overflow-hidden border border-border-subtle bg-surface flex items-center justify-center"></div>
+                        <span class="text-xs font-medium text-text-primary">Current profile image</span>
                     </div>
-                    <button id="remove-contact-image-btn" type="button" class="px-2.5 py-1 rounded border border-red-200 bg-red-50 text-xs font-medium text-[#B42318] hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-[#B42318]">
+                    <button id="remove-contact-image-btn" type="button" class="px-2.5 py-1 rounded border border-red-200 bg-red-50 text-xs font-medium text-danger hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-danger">
                         Remove Image
                     </button>
                 </div>
@@ -261,18 +261,18 @@
                     name="profile_image"
                     accept=".jpg,.jpeg,.png,.svg,image/jpeg,image/png,image/svg+xml"
                     aria-describedby="contact-image-hint contact-image-error"
-                    class="block w-full text-xs text-[#667085] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#E4E7EC] file:text-xs file:font-medium file:bg-slate-50 file:text-[#17202A] hover:file:bg-slate-100"
+                    class="block w-full text-xs text-text-secondary file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-border-subtle file:font-medium file:bg-slate-50 hover:file:bg-slate-100"
                 >
-                <p id="contact-image-hint" class="mt-1 text-xs text-[#667085]">Accepted formats: JPG, PNG, SVG (maximum 2 MB). SVG files are sanitized on upload.</p>
-                <p id="contact-image-error" data-error-for="profile_image" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="contact-image-hint" class="mt-1 text-xs text-text-secondary">Accepted formats: JPG, PNG, SVG (maximum 2 MB). SVG files are sanitized on upload.</p>
+                <p id="contact-image-error" data-error-for="profile_image" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Modal Footer Actions -->
-            <div class="pt-4 border-t border-[#E4E7EC] flex items-center justify-end gap-3">
-                <button id="cancel-contact-modal-btn" type="button" class="px-4 py-2 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+            <div class="pt-4 border-t border-border-subtle flex items-center justify-end gap-3">
+                <button id="cancel-contact-modal-btn" type="button" class="px-4 py-2 rounded-lg border border-border-subtle bg-surface text-sm font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                     Cancel
                 </button>
-                <button id="submit-contact-btn" type="submit" class="px-4 py-2 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                <button id="submit-contact-btn" type="submit" class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent">
                     Save Contact
                 </button>
             </div>

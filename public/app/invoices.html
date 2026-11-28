@@ -6,27 +6,27 @@
     <title>Invoices — FedaCash Mini Invoice &amp; Contacts Manager</title>
     <link rel="stylesheet" href="/app/assets/css/app.css">
 </head>
-<body class="min-h-screen bg-[#F6F7F9] text-[#17202A] flex flex-col">
+<body class="min-h-screen bg-page-bg text-text-primary flex flex-col">
     <!-- Top Application Navigation -->
-    <header class="bg-[#FFFFFF] border-b border-[#E4E7EC] sticky top-0 z-30">
+    <header class="bg-surface border-b border-border-subtle sticky top-0 z-30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
                 <div class="flex items-center gap-8">
-                    <a href="/app/index.html" class="flex items-center gap-2.5 text-[#17202A] font-semibold text-base tracking-tight focus:outline-none focus:ring-2 focus:ring-[#3157D5] rounded-lg px-1 py-1">
-                        <span class="w-8 h-8 rounded-lg bg-[#3157D5] text-white flex items-center justify-center font-bold text-sm" aria-hidden="true">FC</span>
+                    <a href="/app/index.html" class="flex items-center gap-2.5 text-text-primary font-semibold text-base tracking-tight focus:outline-none focus:ring-2 focus:ring-accent rounded-lg px-1 py-1">
+                        <span class="w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center font-bold text-sm" aria-hidden="true">FC</span>
                         <span>FedaCash Manager</span>
                     </a>
                     <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
-                        <a href="/app/index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50 transition-colors">Dashboard</a>
-                        <a href="/app/contacts.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50 transition-colors">Contacts</a>
-                        <a href="/app/invoices.html" aria-current="page" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-[#3157D5] bg-[#EEF2FF]">Invoices</a>
+                        <a href="/app/index.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50 transition-colors">Dashboard</a>
+                        <a href="/app/contacts.html" class="px-3.5 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50 transition-colors">Contacts</a>
+                        <a href="/app/invoices.html" aria-current="page" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-accent bg-accent-soft">Invoices</a>
                     </nav>
                 </div>
                 <div class="flex items-center gap-3">
-                    <a href="/app/contacts.html" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <a href="/app/contacts.html" class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-lg border border-border-subtle bg-surface text-xs font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                         Manage Contacts
                     </a>
-                    <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-[#E4E7EC] text-[#667085] hover:text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button id="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav-menu" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg border border-border-subtle text-text-secondary hover:text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -35,10 +35,10 @@
             </div>
         </div>
         <!-- Mobile Navigation Drawer -->
-        <nav id="mobile-nav-menu" class="hidden md:hidden border-t border-[#E4E7EC] bg-[#FFFFFF] px-4 py-3 space-y-1" aria-label="Mobile Primary">
-            <a href="/app/index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50">Dashboard</a>
-            <a href="/app/contacts.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50">Contacts</a>
-            <a href="/app/invoices.html" aria-current="page" class="block px-3 py-2 rounded-lg text-sm font-semibold text-[#3157D5] bg-[#EEF2FF]">Invoices</a>
+        <nav id="mobile-nav-menu" class="hidden border-t border-border-subtle bg-surface px-4 py-3 space-y-1" aria-label="Mobile Primary">
+            <a href="/app/index.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50">Dashboard</a>
+            <a href="/app/contacts.html" class="block px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50">Contacts</a>
+            <a href="/app/invoices.html" aria-current="page" class="block px-3 py-2 rounded-lg text-sm font-semibold text-accent bg-accent-soft">Invoices</a>
         </nav>
     </header>
 
@@ -48,13 +48,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
                 <div class="flex items-center gap-2.5">
-                    <h1 id="invoices-table-heading" class="text-2xl font-bold text-[#17202A] tracking-tight">Invoices</h1>
-                    <span id="invoices-total-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/80 text-[#17202A]">0</span>
+                    <h1 id="invoices-table-heading" class="text-2xl font-bold text-text-primary tracking-tight">Invoices</h1>
+                    <span id="invoices-total-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/80 text-text-primary">0</span>
                 </div>
-                <p class="mt-1 text-sm text-[#667085]">Create, track, preview, and print invoices linked to your business contacts.</p>
+                <p class="mt-1 text-sm text-text-secondary">Create, track, preview, and print invoices linked to your business contacts.</p>
             </div>
             <div class="flex items-center gap-3">
-                <button id="open-create-invoice-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium shadow-xs focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#3157D5] transition-colors">
+                <button id="open-create-invoice-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent transition-colors">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                     </svg>
@@ -64,18 +64,18 @@
         </div>
 
         <!-- No-Contacts Prerequisite Warning Banner -->
-        <div id="no-contacts-warning" class="hidden mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3" role="status">
-            <div class="text-sm text-[#A15C07]">
+        <div id="no-contacts-warning" class="hidden mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 flex-col sm:flex-row sm:items-center justify-between gap-3" role="status">
+            <div class="text-sm text-warning">
                 <span class="font-semibold">A contact is required to create an invoice.</span>
                 <span>Please add at least one contact before creating an invoice.</span>
             </div>
-            <a href="/app/contacts.html?action=create" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-[#A15C07] text-white text-xs font-medium hover:bg-amber-800 shrink-0">
+            <a href="/app/contacts.html?action=create" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg bg-warning text-white text-xs font-medium hover:bg-amber-800 shrink-0">
                 Add Contact First
             </a>
         </div>
 
         <!-- Filter & Search Toolbar -->
-        <search aria-label="Filter invoices" class="block bg-[#FFFFFF] border border-[#E4E7EC] rounded-xl p-4 mb-6 shadow-2xs">
+        <search aria-label="Filter invoices" class="block bg-surface border border-border-subtle rounded-xl p-4 mb-6 shadow-2xs">
             <form id="invoices-filter-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
                 <div class="sm:col-span-5">
                     <label for="invoices-search-input" class="sr-only">Search invoices by description or contact</label>
@@ -88,7 +88,7 @@
                         autocapitalize="none"
                         spellcheck="false"
                         placeholder="Search description, contact, or company..."
-                        class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] placeholder-[#667085] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                        class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                     >
                 </div>
                 <div class="sm:col-span-3">
@@ -96,7 +96,7 @@
                     <select
                         id="invoices-status-filter"
                         name="status"
-                        class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                        class="w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                     >
                         <option value="">All Statuses</option>
                         <option value="draft">Draft</option>
@@ -109,16 +109,16 @@
                     <select
                         id="invoices-contact-filter"
                         name="contact_id"
-                        class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                        class="w-full rounded-lg border border-border-subtle bg-surface px-3 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                     >
                         <option value="">All Contacts</option>
                     </select>
                 </div>
                 <div class="sm:col-span-2 flex items-center gap-2">
-                    <button type="submit" class="flex-1 px-3 py-2 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button type="submit" class="flex-1 px-3 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent">
                         Filter
                     </button>
-                    <button id="invoices-reset-filter-btn" type="button" class="px-3 py-2 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-medium text-[#667085] hover:text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button id="invoices-reset-filter-btn" type="button" class="px-3 py-2 rounded-lg border border-border-subtle bg-surface text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                         Reset
                     </button>
                 </div>
@@ -126,34 +126,34 @@
         </search>
 
         <!-- Invoices Data Card -->
-        <section class="bg-[#FFFFFF] border border-[#E4E7EC] rounded-xl shadow-2xs overflow-hidden">
+        <section class="bg-surface border border-border-subtle rounded-xl shadow-2xs overflow-hidden">
             <!-- Loading State -->
             <div id="invoices-loading-state" class="p-12 text-center">
-                <div class="inline-block w-7 h-7 border-2 border-[#3157D5] border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div>
-                <p class="text-sm font-medium text-[#667085]">Loading invoices...</p>
+                <div class="inline-block w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin mb-3" aria-hidden="true"></div>
+                <p class="text-sm font-medium text-text-secondary">Loading invoices...</p>
             </div>
 
             <!-- Error State -->
             <div id="invoices-error-state" class="hidden p-12 text-center">
-                <p id="invoices-error-message" class="text-sm font-medium text-[#B42318] mb-4"></p>
-                <button id="invoices-retry-btn" type="button" class="px-4 py-2 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                <p id="invoices-error-message" class="text-sm font-medium text-danger mb-4"></p>
+                <button id="invoices-retry-btn" type="button" class="px-4 py-2 rounded-lg border border-border-subtle bg-surface text-sm font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                     Try Again
                 </button>
             </div>
 
             <!-- Empty State -->
             <div id="invoices-empty-state" class="hidden p-12 text-center">
-                <div class="w-12 h-12 rounded-full bg-slate-100 text-[#667085] mx-auto flex items-center justify-center mb-3" aria-hidden="true">
+                <div class="w-12 h-12 rounded-full bg-slate-100 text-text-secondary mx-auto flex items-center justify-center mb-3" aria-hidden="true">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
                 </div>
-                <h2 class="text-base font-semibold text-[#17202A]">No invoices found</h2>
-                <p id="invoices-empty-subtitle" class="mt-1 text-sm text-[#667085] max-w-md mx-auto">
+                <h2 class="text-base font-semibold text-text-primary">No invoices found</h2>
+                <p id="invoices-empty-subtitle" class="mt-1 text-sm text-text-secondary max-w-md mx-auto">
                     Create an invoice linked to one of your business contacts to start tracking billing and payments.
                 </p>
                 <div class="mt-5">
-                    <button id="empty-create-invoice-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                    <button id="empty-create-invoice-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent">
                         Create Invoice
                     </button>
                 </div>
@@ -161,8 +161,8 @@
 
             <!-- Responsive Table Wrapper -->
             <div id="invoices-table-wrapper" class="hidden overflow-x-auto" tabindex="0" role="region" aria-labelledby="invoices-table-heading">
-                <table class="min-w-full divide-y divide-[#E4E7EC] text-left text-sm">
-                    <thead class="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-[#667085]">
+                <table class="min-w-full divide-y divide-border-subtle text-left text-sm">
+                    <thead class="bg-slate-50/80 text-xs font-semibold uppercase tracking-wider text-text-secondary">
                         <tr>
                             <th scope="col" class="px-5 py-3.5">Invoice</th>
                             <th scope="col" class="px-5 py-3.5">Contact</th>
@@ -173,7 +173,7 @@
                             <th scope="col" class="px-5 py-3.5 text-right">Actions</th>
                         </tr>
                     </thead>
-                    <tbody id="invoices-table-body" class="divide-y divide-[#E4E7EC] bg-[#FFFFFF]"></tbody>
+                    <tbody id="invoices-table-body" class="divide-y divide-border-subtle bg-surface"></tbody>
                 </table>
             </div>
 
@@ -183,10 +183,10 @@
     </main>
 
     <!-- Create / Edit Invoice Modal Dialog -->
-    <dialog id="invoice-modal" aria-labelledby="invoice-modal-title" class="m-auto rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-0 shadow-xl max-w-lg w-[calc(100%-2rem)] text-[#17202A]">
-        <div class="px-6 py-4 border-b border-[#E4E7EC] flex items-center justify-between">
-            <h2 id="invoice-modal-title" class="text-lg font-semibold text-[#17202A]">Create Invoice</h2>
-            <button id="close-invoice-modal-btn" type="button" aria-label="Close modal" class="text-[#667085] hover:text-[#17202A] p-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+    <dialog id="invoice-modal" aria-labelledby="invoice-modal-title" class="m-auto rounded-xl border border-border-subtle bg-surface p-0 shadow-xl max-w-lg w-[calc(100%-2rem)] text-text-primary">
+        <div class="px-6 py-4 border-b border-border-subtle flex items-center justify-between">
+            <h2 id="invoice-modal-title" class="text-lg font-semibold text-text-primary">Create Invoice</h2>
+            <button id="close-invoice-modal-btn" type="button" aria-label="Close modal" class="text-text-secondary hover:text-text-primary p-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent">
                 ✕
             </button>
         </div>
@@ -194,30 +194,30 @@
         <form id="invoice-form" novalidate class="p-6 space-y-4">
             <input type="hidden" id="invoice-id-input" name="invoice_id" value="">
 
-            <div data-form-general-error class="hidden rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-[#B42318]" role="alert"></div>
+            <div data-form-general-error class="hidden rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-danger" role="alert"></div>
 
             <!-- Contact Dropdown -->
             <div>
-                <label for="invoice-contact-select" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Contact <span class="text-[#B42318] font-normal">(Required)</span>
+                <label for="invoice-contact-select" class="block text-sm font-medium text-text-primary mb-1">
+                    Contact <span class="text-danger font-normal">(Required)</span>
                 </label>
                 <select
                     id="invoice-contact-select"
                     name="contact_id"
                     required
                     aria-describedby="invoice-contact-error"
-                    class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                    class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                 >
                     <option value="">Select a contact...</option>
                 </select>
-                <p id="invoice-contact-error" data-error-for="contact_id" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="invoice-contact-error" data-error-for="contact_id" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Amount & Due Date Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                    <label for="invoice-amount-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                        Amount (USD) <span class="text-[#B42318] font-normal">(Required)</span>
+                    <label for="invoice-amount-input" class="block text-sm font-medium text-text-primary mb-1">
+                        Amount (USD) <span class="text-danger font-normal">(Required)</span>
                     </label>
                     <input
                         id="invoice-amount-input"
@@ -229,14 +229,14 @@
                         step="0.01"
                         placeholder="0.00"
                         aria-describedby="invoice-amount-error"
-                        class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                        class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                     >
-                    <p id="invoice-amount-error" data-error-for="amount" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                    <p id="invoice-amount-error" data-error-for="amount" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
                 </div>
 
                 <div>
-                    <label for="invoice-due-date-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                        Due Date <span class="text-[#B42318] font-normal">(Required)</span>
+                    <label for="invoice-due-date-input" class="block text-sm font-medium text-text-primary mb-1">
+                        Due Date <span class="text-danger font-normal">(Required)</span>
                     </label>
                     <input
                         id="invoice-due-date-input"
@@ -244,35 +244,35 @@
                         name="due_date"
                         required
                         aria-describedby="invoice-due-date-error"
-                        class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                        class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                     >
-                    <p id="invoice-due-date-error" data-error-for="due_date" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                    <p id="invoice-due-date-error" data-error-for="due_date" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
                 </div>
             </div>
 
             <!-- Status -->
             <div>
-                <label for="invoice-status-select" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Status <span class="text-[#B42318] font-normal">(Required)</span>
+                <label for="invoice-status-select" class="block text-sm font-medium text-text-primary mb-1">
+                    Status <span class="text-danger font-normal">(Required)</span>
                 </label>
                 <select
                     id="invoice-status-select"
                     name="status"
                     required
                     aria-describedby="invoice-status-error"
-                    class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                    class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                 >
                     <option value="draft">Draft</option>
                     <option value="sent">Sent</option>
                     <option value="paid">Paid</option>
                 </select>
-                <p id="invoice-status-error" data-error-for="status" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="invoice-status-error" data-error-for="status" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Description -->
             <div>
-                <label for="invoice-description-input" class="block text-sm font-medium text-[#17202A] mb-1">
-                    Description <span class="text-[#B42318] font-normal">(Required)</span>
+                <label for="invoice-description-input" class="block text-sm font-medium text-text-primary mb-1">
+                    Description <span class="text-danger font-normal">(Required)</span>
                 </label>
                 <textarea
                     id="invoice-description-input"
@@ -282,17 +282,17 @@
                     maxlength="5000"
                     placeholder="Describe the services or deliverables covered by this invoice..."
                     aria-describedby="invoice-description-error"
-                    class="w-full rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] px-3.5 py-2 text-sm text-[#17202A] focus:border-[#3157D5] focus:outline-none focus:ring-2 focus:ring-[#3157D5]/20"
+                    class="w-full rounded-lg border border-border-subtle bg-surface px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/20"
                 ></textarea>
-                <p id="invoice-description-error" data-error-for="description" class="hidden mt-1 text-xs font-medium text-[#B42318]" role="alert"></p>
+                <p id="invoice-description-error" data-error-for="description" class="hidden mt-1 text-xs font-medium text-danger" role="alert"></p>
             </div>
 
             <!-- Modal Footer Actions -->
-            <div class="pt-4 border-t border-[#E4E7EC] flex items-center justify-end gap-3">
-                <button id="cancel-invoice-modal-btn" type="button" class="px-4 py-2 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+            <div class="pt-4 border-t border-border-subtle flex items-center justify-end gap-3">
+                <button id="cancel-invoice-modal-btn" type="button" class="px-4 py-2 rounded-lg border border-border-subtle bg-surface text-sm font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent">
                     Cancel
                 </button>
-                <button id="submit-invoice-btn" type="submit" class="px-4 py-2 rounded-lg bg-[#3157D5] hover:bg-[#2546B8] text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#3157D5]">
+                <button id="submit-invoice-btn" type="submit" class="px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent">
                     Save Invoice
                 </button>
             </div>

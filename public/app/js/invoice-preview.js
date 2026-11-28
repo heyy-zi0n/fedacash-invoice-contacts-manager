@@ -135,11 +135,11 @@ function renderInvoiceDocument(invoice, companyLogoUrl) {
                 className: 'inline-flex items-center gap-2',
             });
             const badge = createElement('span', {
-                className: 'w-8 h-8 rounded-lg bg-[#3157D5] text-white flex items-center justify-center font-bold text-sm',
+                className: 'w-8 h-8 rounded-lg bg-accent text-white flex items-center justify-center font-bold text-sm',
                 text: 'FC',
             });
             const brandName = createElement('span', {
-                className: 'font-bold text-lg text-[#17202A]',
+                className: 'font-bold text-lg text-text-primary',
                 text: 'FedaCash',
             });
             fallbackMark.append(badge, brandName);

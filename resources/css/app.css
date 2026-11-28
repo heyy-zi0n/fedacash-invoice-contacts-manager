@@ -15,6 +15,7 @@
     --color-border-subtle: #E4E7EC;
     --color-accent: #3157D5;
     --color-accent-hover: #2546B8;
+    --color-accent-soft: #EEF2FF;
     --color-success: #16845B;
     --color-warning: #A15C07;
     --color-danger: #B42318;
@@ -38,6 +39,27 @@
         overflow: hidden;
         overscroll-behavior: contain;
     }
+
+    input:not([type="file"]):not([type="hidden"]):focus,
+    select:focus,
+    textarea:focus {
+        border-color: var(--color-accent);
+    }
+
+    input[aria-invalid="true"]:focus,
+    select[aria-invalid="true"]:focus,
+    textarea[aria-invalid="true"]:focus {
+        border-color: var(--color-danger);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--color-text-secondary);
+    }
+
+    input[type="file"]::file-selector-button {
+        color: var(--color-text-primary);
+    }
 }
 
 /* Print stylesheet rules from docs/Design.md §8 */
@@ -51,11 +73,14 @@
         color: #17202A !important;
     }
 
-    .no-print {
+    body > header,
+    #preview-action-bar,
+    #preview-loading-state,
+    #preview-error-state {
         display: none !important;
     }
 
-    .print-surface {
+    #invoice-document {
         box-shadow: none !important;
         border: none !important;
         margin: 0 !important;

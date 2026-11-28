@@ -87,7 +87,7 @@ export function createAvatarNode(contact, size = 'md') {
 
     if (safeUrl) {
         const wrapper = createElement('div', {
-            className: `${dimensions} rounded-full overflow-hidden border border-[#E4E7EC] bg-slate-100 shrink-0 flex items-center justify-center`,
+            className: `${dimensions} rounded-full overflow-hidden border border-border-subtle bg-slate-100 shrink-0 flex items-center justify-center`,
         });
         const img = createElement('img', {
             className: 'w-full h-full object-cover',
@@ -100,7 +100,7 @@ export function createAvatarNode(contact, size = 'md') {
         img.addEventListener('error', () => {
             wrapper.replaceChildren(
                 createElement('span', {
-                    className: 'font-semibold text-[#3157D5]',
+                    className: 'font-semibold text-accent',
                     text: getInitials(contact?.name || ''),
                 })
             );
@@ -110,7 +110,7 @@ export function createAvatarNode(contact, size = 'md') {
     }
 
     return createElement('div', {
-        className: `${dimensions} rounded-full border border-[#E4E7EC] bg-[#EEF2FF] text-[#3157D5] font-semibold shrink-0 flex items-center justify-center select-none`,
+        className: `${dimensions} rounded-full border border-border-subtle bg-accent-soft text-accent font-semibold shrink-0 flex items-center justify-center select-none`,
         text: getInitials(contact?.name || ''),
         attrs: { 'aria-hidden': 'true' },
     });
@@ -197,23 +197,23 @@ export function createStatusBadge(status) {
     const config = {
         paid: {
             label: 'Paid',
-            classes: 'bg-emerald-50 text-[#16845B] border-emerald-200',
-            dotClass: 'bg-[#16845B]',
+            classes: 'bg-emerald-50 text-success border-emerald-200',
+            dotClass: 'bg-success',
         },
         sent: {
             label: 'Sent',
-            classes: 'bg-amber-50 text-[#A15C07] border-amber-200',
-            dotClass: 'bg-[#A15C07]',
+            classes: 'bg-amber-50 text-warning border-amber-200',
+            dotClass: 'bg-warning',
         },
         draft: {
             label: 'Draft',
-            classes: 'bg-slate-100 text-[#667085] border-slate-300',
-            dotClass: 'bg-[#667085]',
+            classes: 'bg-slate-100 text-text-secondary border-slate-300',
+            dotClass: 'bg-text-secondary',
         },
     }[normalized] || {
         label: normalized,
-        classes: 'bg-slate-100 text-[#667085] border-slate-300',
-        dotClass: 'bg-[#667085]',
+        classes: 'bg-slate-100 text-text-secondary border-slate-300',
+        dotClass: 'bg-text-secondary',
     };
 
     const badge = createElement('span', {
@@ -286,7 +286,7 @@ export function clearFormErrors(form) {
             }
             if (target.getAttribute('aria-invalid') === 'true') {
                 target.removeAttribute('aria-invalid');
-                target.classList.remove('border-[#B42318]', 'focus:ring-[#B42318]');
+                target.classList.remove('border-danger', 'focus:ring-danger');
                 const errNode = form.querySelector(`[data-error-for="${CSS.escape(target.name)}"]`);
                 if (errNode) {
                     errNode.textContent = '';
@@ -305,7 +305,7 @@ export function clearFormErrors(form) {
     const invalidInputs = form.querySelectorAll('[aria-invalid="true"]');
     for (const input of invalidInputs) {
         input.removeAttribute('aria-invalid');
-        input.classList.remove('border-[#B42318]', 'focus:ring-[#B42318]');
+        input.classList.remove('border-danger', 'focus:ring-danger');
     }
 
     const formAlert = form.querySelector('[data-form-general-error]');
@@ -348,7 +348,7 @@ export function showFormErrors(form, errors = {}, generalMessage = '') {
         const inputNode = form.querySelector(`[name="${CSS.escape(field)}"]`);
         if (inputNode) {
             inputNode.setAttribute('aria-invalid', 'true');
-            inputNode.classList.add('border-[#B42318]', 'focus:ring-[#B42318]');
+            inputNode.classList.add('border-danger', 'focus:ring-danger');
             if (!firstInvalidInput) {
                 firstInvalidInput = inputNode;
             }
@@ -387,11 +387,11 @@ export function showToast(message, type = 'success') {
     }
 
     const styles = {
-        success: 'bg-[#FFFFFF] border-l-4 border-l-[#16845B] border border-[#E4E7EC] text-[#17202A]',
-        error: 'bg-[#FFFFFF] border-l-4 border-l-[#B42318] border border-[#E4E7EC] text-[#17202A]',
-        warning: 'bg-[#FFFFFF] border-l-4 border-l-[#A15C07] border border-[#E4E7EC] text-[#17202A]',
-        info: 'bg-[#FFFFFF] border-l-4 border-l-[#3157D5] border border-[#E4E7EC] text-[#17202A]',
-    }[type] || 'bg-[#FFFFFF] border-l-4 border-l-[#3157D5] border border-[#E4E7EC] text-[#17202A]';
+        success: 'bg-surface border-l-4 border-l-success border border-border-subtle text-text-primary',
+        error: 'bg-surface border-l-4 border-l-danger border border-border-subtle text-text-primary',
+        warning: 'bg-surface border-l-4 border-l-warning border border-border-subtle text-text-primary',
+        info: 'bg-surface border-l-4 border-l-accent border border-border-subtle text-text-primary',
+    }[type] || 'bg-surface border-l-4 border-l-accent border border-border-subtle text-text-primary';
 
     const badgeText = {
         success: 'Success',
@@ -401,11 +401,11 @@ export function showToast(message, type = 'success') {
     }[type] || 'Notice';
 
     const badgeColor = {
-        success: 'text-[#16845B]',
-        error: 'text-[#B42318]',
-        warning: 'text-[#A15C07]',
-        info: 'text-[#3157D5]',
-    }[type] || 'text-[#3157D5]';
+        success: 'text-success',
+        error: 'text-danger',
+        warning: 'text-warning',
+        info: 'text-accent',
+    }[type] || 'text-accent';
 
     const toast = createElement('div', {
         className: `pointer-events-auto rounded-lg shadow-lg p-4 flex items-start justify-between gap-3 transition-all duration-200 ${styles}`,
@@ -417,13 +417,13 @@ export function showToast(message, type = 'success') {
         text: badgeText,
     });
     const body = createElement('p', {
-        className: 'text-sm text-[#17202A] leading-snug',
+        className: 'text-sm/snug text-text-primary',
         text: message,
     });
     content.append(title, body);
 
     const closeBtn = createElement('button', {
-        className: 'text-[#667085] hover:text-[#17202A] text-sm font-medium px-1.5 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-[#3157D5]',
+        className: 'text-text-secondary hover:text-text-primary text-sm font-medium px-1.5 py-0.5 rounded focus:outline-none focus:ring-2 focus:ring-accent',
         text: '✕',
         attrs: {
             type: 'button',
@@ -469,7 +469,7 @@ export function confirmAction({
         }
 
         dialog = createElement('dialog', {
-            className: 'm-auto rounded-xl border border-[#E4E7EC] bg-[#FFFFFF] p-0 shadow-xl max-w-md w-[calc(100%-2rem)] text-[#17202A]',
+            className: 'm-auto rounded-xl border border-border-subtle bg-surface p-0 shadow-xl max-w-md w-[calc(100%-2rem)] text-text-primary',
             attrs: {
                 id: 'global-confirm-dialog',
                 'aria-labelledby': 'confirm-dialog-title',
@@ -479,12 +479,12 @@ export function confirmAction({
 
         const wrapper = createElement('div', { className: 'p-6' });
         const heading = createElement('h3', {
-            className: 'text-lg font-semibold text-[#17202A]',
+            className: 'text-lg font-semibold text-text-primary',
             text: title,
             attrs: { id: 'confirm-dialog-title' },
         });
         const desc = createElement('p', {
-            className: 'mt-2 text-sm text-[#667085] leading-relaxed',
+            className: 'mt-2 text-sm/relaxed text-text-secondary',
             text: message,
             attrs: { id: 'confirm-dialog-description' },
         });
@@ -494,15 +494,15 @@ export function confirmAction({
         });
 
         const cancelBtn = createElement('button', {
-            className: 'px-4 py-2 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-sm font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]',
+            className: 'px-4 py-2 rounded-lg border border-border-subtle bg-surface text-sm font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent',
             text: cancelText,
             attrs: { type: 'button' },
         });
 
         const confirmBtnClasses =
             variant === 'danger'
-                ? 'bg-[#B42318] hover:bg-red-800 focus:ring-[#B42318]'
-                : 'bg-[#3157D5] hover:bg-[#2546B8] focus:ring-[#3157D5]';
+                ? 'bg-danger hover:bg-red-800 focus:ring-danger'
+                : 'bg-accent hover:bg-accent-hover focus:ring-accent';
 
         const confirmBtn = createElement('button', {
             className: `px-4 py-2 rounded-lg text-sm font-medium text-white focus:outline-none focus:ring-2 ${confirmBtnClasses}`,
@@ -564,11 +564,11 @@ export function renderPagination(container, meta, onPageSelect) {
     }
 
     const bar = createElement('div', {
-        className: 'flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-[#E4E7EC] bg-[#FFFFFF] text-sm',
+        className: 'flex flex-col sm:flex-row items-center justify-between gap-3 px-4 py-3 border-t border-border-subtle bg-surface text-sm',
     });
 
     const summary = createElement('p', {
-        className: 'text-[#667085] text-xs sm:text-sm',
+        className: 'text-text-secondary text-xs sm:text-sm',
         text: `Showing ${from} to ${to} of ${total} records (Page ${currentPage} of ${lastPage})`,
     });
 
@@ -577,10 +577,10 @@ export function renderPagination(container, meta, onPageSelect) {
     });
 
     const prevBtn = createElement('button', {
-        className: `px-3 py-1.5 rounded-lg border border-[#E4E7EC] text-xs font-medium ${
+        className: `px-3 py-1.5 rounded-lg border border-border-subtle text-xs font-medium ${
             currentPage <= 1
                 ? 'bg-slate-50 text-slate-400 cursor-not-allowed'
-                : 'bg-[#FFFFFF] text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]'
+                : 'bg-surface text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent'
         }`,
         text: 'Previous',
         attrs: {
@@ -594,10 +594,10 @@ export function renderPagination(container, meta, onPageSelect) {
     }
 
     const nextBtn = createElement('button', {
-        className: `px-3 py-1.5 rounded-lg border border-[#E4E7EC] text-xs font-medium ${
+        className: `px-3 py-1.5 rounded-lg border border-border-subtle text-xs font-medium ${
             currentPage >= lastPage
                 ? 'bg-slate-50 text-slate-400 cursor-not-allowed'
-                : 'bg-[#FFFFFF] text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]'
+                : 'bg-surface text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent'
         }`,
         text: 'Next',
         attrs: {

@@ -78,6 +78,7 @@ function bindEvents() {
  */
 async function loadDashboardData(isManualRefresh = false) {
     errorBanner?.classList.add('hidden');
+    errorBanner?.classList.remove('flex');
 
     if (!isManualRefresh) {
         recentLoading?.classList.remove('hidden');
@@ -135,6 +136,7 @@ async function loadDashboardData(isManualRefresh = false) {
                     : 'Failed to load dashboard overview data.';
         }
         errorBanner?.classList.remove('hidden');
+        errorBanner?.classList.add('flex');
         recentLoading?.classList.add('hidden');
     }
 }
@@ -170,7 +172,7 @@ function renderRecentInvoices(recentInvoices) {
             className: 'px-4 py-3 whitespace-nowrap font-mono text-xs font-semibold',
         });
         const idLink = createElement('a', {
-            className: 'text-[#3157D5] hover:underline',
+            className: 'text-accent hover:underline',
             text: formatInvoiceDisplayId(invoice.id),
             attrs: {
                 href: `/app/invoice-preview.html?id=${encodeURIComponent(invoice.id)}`,
@@ -180,22 +182,22 @@ function renderRecentInvoices(recentInvoices) {
 
         const contactTd = createElement('td', { className: 'px-4 py-3 whitespace-nowrap' });
         const contactName = createElement('div', {
-            className: 'font-medium text-[#17202A]',
+            className: 'font-medium text-text-primary',
             text: invoice.contact?.name || 'Unknown',
         });
         const contactCompany = createElement('div', {
-            className: 'text-xs text-[#667085]',
+            className: 'text-xs text-text-secondary',
             text: invoice.contact?.company || '',
         });
         contactTd.append(contactName, contactCompany);
 
         const amountTd = createElement('td', {
-            className: 'px-4 py-3 whitespace-nowrap font-semibold text-[#17202A]',
+            className: 'px-4 py-3 whitespace-nowrap font-semibold text-text-primary',
             text: formatCurrency(invoice.amount),
         });
 
         const dueTd = createElement('td', {
-            className: 'px-4 py-3 whitespace-nowrap text-xs text-[#667085]',
+            className: 'px-4 py-3 whitespace-nowrap text-xs text-text-secondary',
             text: formatDate(invoice.due_date),
         });
 
@@ -206,7 +208,7 @@ function renderRecentInvoices(recentInvoices) {
             className: 'px-4 py-3 whitespace-nowrap text-right',
         });
         const previewBtn = createElement('a', {
-            className: 'inline-flex items-center px-2.5 py-1 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-medium text-[#3157D5] hover:bg-slate-50',
+            className: 'inline-flex items-center px-2.5 py-1 rounded-lg border border-border-subtle bg-surface text-xs font-medium text-accent hover:bg-slate-50',
             text: 'Preview',
             attrs: {
                 href: `/app/invoice-preview.html?id=${encodeURIComponent(invoice.id)}`,
@@ -241,7 +243,7 @@ function renderCompanyLogoPreview(logoUrl) {
             },
         });
         const caption = createElement('p', {
-            className: 'mt-2 text-xs font-medium text-[#16845B]',
+            className: 'mt-2 text-xs font-medium text-success',
             text: 'Active company logo configured for invoice previews',
         });
         logoPreviewContainer.append(img, caption);
@@ -251,7 +253,7 @@ function renderCompanyLogoPreview(logoUrl) {
         }
     } else {
         const placeholder = createElement('p', {
-            className: 'text-xs text-[#667085]',
+            className: 'text-xs text-text-secondary',
             text: 'No company logo uploaded yet. Upload a JPG, PNG, or SVG file below.',
         });
         logoPreviewContainer.appendChild(placeholder);

@@ -194,7 +194,7 @@ function renderContactsTable(contacts) {
         const avatar = createAvatarNode(contact, 'md');
         const nameTextWrap = createElement('div');
         const nameTitle = createElement('div', {
-            className: 'font-semibold text-[#17202A]',
+            className: 'font-semibold text-text-primary',
             text: contact.name,
         });
         nameTextWrap.appendChild(nameTitle);
@@ -203,19 +203,19 @@ function renderContactsTable(contacts) {
 
         // 2. Email cell
         const emailTd = createElement('td', {
-            className: 'px-5 py-3.5 whitespace-nowrap text-[#667085]',
+            className: 'px-5 py-3.5 whitespace-nowrap text-text-secondary',
             text: contact.email,
         });
 
         // 3. Phone cell
         const phoneTd = createElement('td', {
-            className: 'px-5 py-3.5 whitespace-nowrap text-[#667085]',
+            className: 'px-5 py-3.5 whitespace-nowrap text-text-secondary',
             text: contact.phone,
         });
 
         // 4. Company cell
         const companyTd = createElement('td', {
-            className: 'px-5 py-3.5 whitespace-nowrap font-medium text-[#17202A]',
+            className: 'px-5 py-3.5 whitespace-nowrap font-medium text-text-primary',
             text: contact.company,
         });
 
@@ -225,8 +225,8 @@ function renderContactsTable(contacts) {
         const countBadge = createElement('span', {
             className: `inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
                 invoicesCount > 0
-                    ? 'bg-[#EEF2FF] text-[#3157D5]'
-                    : 'bg-slate-100 text-[#667085]'
+                    ? 'bg-accent-soft text-accent'
+                    : 'bg-slate-100 text-text-secondary'
             }`,
             text: `${invoicesCount} ${invoicesCount === 1 ? 'invoice' : 'invoices'}`,
         });
@@ -241,7 +241,7 @@ function renderContactsTable(contacts) {
         });
 
         const editBtn = createElement('button', {
-            className: 'px-2.5 py-1.5 rounded-lg border border-[#E4E7EC] bg-[#FFFFFF] text-xs font-medium text-[#17202A] hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#3157D5]',
+            className: 'px-2.5 py-1.5 rounded-lg border border-border-subtle bg-surface text-xs font-medium text-text-primary hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-accent',
             text: 'Edit',
             attrs: {
                 type: 'button',
@@ -251,7 +251,7 @@ function renderContactsTable(contacts) {
         editBtn.addEventListener('click', () => openEditModal(contact));
 
         const deleteBtn = createElement('button', {
-            className: 'px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-medium text-[#B42318] hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-[#B42318]',
+            className: 'px-2.5 py-1.5 rounded-lg border border-red-200 bg-red-50 text-xs font-medium text-danger hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-danger',
             text: 'Delete',
             attrs: {
                 type: 'button',
@@ -286,6 +286,7 @@ function openCreateModal() {
         submitContactBtn.textContent = 'Create Contact';
     }
     currentImageBox?.classList.add('hidden');
+    currentImageBox?.classList.remove('flex');
 
     contactModal?.showModal();
     nameInput?.focus();
@@ -342,9 +343,11 @@ function syncCurrentImagePreview(contact) {
     if (contact?.profile_image_url) {
         currentImagePreview.replaceChildren(createAvatarNode(contact, 'md'));
         currentImageBox.classList.remove('hidden');
+        currentImageBox.classList.add('flex');
     } else {
         currentImagePreview.replaceChildren();
         currentImageBox.classList.add('hidden');
+        currentImageBox.classList.remove('flex');
     }
 }
 
