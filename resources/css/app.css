@@ -60,6 +60,13 @@
     input[type="file"]::file-selector-button {
         color: var(--color-text-primary);
     }
+
+    #contacts-table-wrapper,
+    #invoices-table-wrapper,
+    #recent-invoices-table-wrapper {
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-x pan-y;
+    }
 }
 
 /* Print stylesheet rules from docs/Design.md §8 */
